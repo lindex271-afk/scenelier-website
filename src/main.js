@@ -70,12 +70,12 @@ let SCN_play=()=>{};
 
 const glOK=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
 const fallback=()=>{document.body.classList.add('nogl');const l=document.getElementById('loader');if(l)l.remove()};
-setTimeout(()=>{const l=document.getElementById('loader');if(l&&!document.body.classList.contains('gl-on'))fallback()},9000);
 if(!glOK)fallback();else try{
 const $=id=>document.getElementById(id);
 const canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const mobile=matchMedia('(pointer: coarse)').matches||innerWidth<760;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x050303);scene.fog=new THREE.Fog(0x050303,12,30);
 const cam=new THREE.PerspectiveCamera(42,1,.05,80);
@@ -152,11 +152,12 @@ const ant=new THREE.Mesh(new THREE.SphereGeometry(.12,16,10,0,Math.PI*2,0,Math.P
 const chNums=[3,7,11,21,33,45,52,61,72,88];
 const chans=(D.opening.tvChannels||[]).map((c,i)=>[src(c.image),'CH '+String(chNums[i%chNums.length]).padStart(2,'0'),c.label||'']);
 if(!chans.length)chans.push(['','CH 03','SCÉNELIER']);
-const imgs=await Promise.all(chans.map(c=>loadImg(c[0])));
-const chTex=chans.map(([,ch,lab],i)=>cv(1024,768,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);const im=imgs[i];
+const drawCh=([,ch,lab],im)=>(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);
  if(im){const s=Math.max(w/im.width,h/im.height);g.drawImage(im,(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s)}
  g.font='64px VT323';g.fillStyle='#7dff9a';g.shadowColor='#2f7';g.shadowBlur=12;g.textAlign='left';g.fillText(ch,70,110);g.fillText('▶ PLAY',70,170);
- g.textAlign='right';g.font='52px VT323';g.fillText(lab,w-70,h-70)}));
+ g.textAlign='right';g.font='52px VT323';g.fillText(lab,w-70,h-70)};
+const chTex=chans.map(c=>cv(1024,768,drawCh(c,null)));
+chans.forEach((c,i)=>loadImg(c[0]).then(im=>{if(!im)return;const t=chTex[i],g=t.image.getContext('2d');g.save();drawCh(c,im)(g,t.image.width,t.image.height);g.restore();t.needsUpdate=true}));
 const scr=new THREE.ShaderMaterial({uniforms:{a:{value:chTex[0]},st:{value:0},t:{value:0},on:{value:0}},
  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform sampler2D a;uniform float st,t,on;varying vec2 vUv;
@@ -181,13 +182,13 @@ const cone=new THREE.Mesh(new THREE.ConeGeometry(2.6,9,40,1,true),new THREE.Shad
  uniforms:{o:{value:0}},vertexShader:`varying float h;void main(){h=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform float o;varying float h;void main(){gl_FragColor=vec4(1.,.78,.55,1.)*h*h*.07*o;}`}));
 cone.position.set(0,5,-.3);scene.add(cone);
-const dn=500,dp=new Float32Array(dn*3);for(let i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*5;dp[i*3+1]=Math.random()*8;dp[i*3+2]=(Math.random()-.5)*4-.3}
+const dn=mobile?220:500,dp=new Float32Array(dn*3);for(let i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*5;dp[i*3+1]=Math.random()*8;dp[i*3+2]=(Math.random()-.5)*4-.3}
 const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(dp,3)),new THREE.PointsMaterial({color:0xffd9b0,size:.025,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
 
 /* post */
 const comp=new EffectComposer(renderer);comp.addPass(new RenderPass(scene,cam));
 const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.55,.45,.86);comp.addPass(bloom);comp.addPass(new OutputPass());
-const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);comp.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?58:42;cam.updateProjectionMatrix()};
+const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);comp.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?58:42;mq.scale.setScalar(w/h<1?Math.max(.5,Math.min(1,w/h*1.3)):1);mq.position.y=w/h<1?7:7.25;cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
 
 /* input */
@@ -208,10 +209,12 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const camA={p:new THREE.Vector3(0,4.3,14.5),l:new THREE.Vector3(0,4.1,0)},camB={p:new THREE.Vector3(.6,1.9,4.6),l:new THREE.Vector3(-.15,1.25,-.6)};
 const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3();
 const clock=new THREE.Clock();
-document.body.classList.add('gl-on');$('loader').classList.add('gone');setTimeout(()=>$('loader').remove(),900);
+document.body.classList.remove('nogl');document.body.classList.add('gl-on');$('loader').classList.add('gone');setTimeout(()=>$('loader').remove(),900);
 const lightStart=performance.now();
 
-renderer.setAnimationLoop(()=>{
+let frameErr=false;
+renderer.setAnimationLoop(()=>{if(frameErr)return;try{frame()}catch(e){frameErr=true;console.error(e);fallback()}});
+function frame(){
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  Ps+=(P-Ps)*(reduce?1:.08);sm.lerp(mouse,.06);
  const open=smooth(.03,.26,Ps),mv=smooth(.22,.58,Ps),dive=smooth(.62,.96,Ps);
@@ -243,13 +246,13 @@ renderer.setAnimationLoop(()=>{
  burn.style.opacity=smooth(.9,.995,P)*(1-smooth(0,.55,post));
  burn.style.transform=`scale(${.6+smooth(.9,1,P)*1.2+Math.max(0,post)})`;
  if(post<1.2)comp.render();
-});
+}
 
 /* ===== ACT III: 3D VHS shelf ===== */
 {
 const vc=document.getElementById('vhs');
 const vr=new THREE.WebGLRenderer({canvas:vc,antialias:true,alpha:false});
-vr.setPixelRatio(Math.min(devicePixelRatio,2));vr.toneMapping=THREE.ACESFilmicToneMapping;
+vr.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));vr.toneMapping=THREE.ACESFilmicToneMapping;
 const vs=new THREE.Scene();vs.background=new THREE.Color(0x0a0807);
 const vcam=new THREE.PerspectiveCamera(32,1,.1,50);vcam.position.set(0,1.2,9.5);vcam.lookAt(0,.9,0);
 vs.add(new THREE.AmbientLight(0x50382a,1.2));
