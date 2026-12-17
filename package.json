@@ -1,6 +1,14 @@
 {
   "name": "scenelier-website",
   "private": true,
-  "scripts": { "build": "esbuild src/main.js --bundle --format=esm --minify --target=es2022 --outfile=assets/js/main.js" },
-  "devDependencies": { "three": "0.170.0", "esbuild": "0.24.0", "@fontsource/gloock": "*", "@fontsource/vt323": "*", "@fontsource/inter": "*" }
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=esm --minify --target=es2022 --outfile=assets/js/main.js && node -e \"const f=require('fs'),h=require('crypto').createHash('md5').update(f.readFileSync('assets/js/main.js')).digest('hex').slice(0,8),c=require('crypto').createHash('md5').update(f.readFileSync('assets/css/site.css')).digest('hex').slice(0,8);let s=f.readFileSync('index.html','utf8');s=s.replace(/assets\\/js\\/main\\.js(\\?v=\\w+)?/,'assets/js/main.js?v='+h).replace(/assets\\/css\\/site\\.css(\\?v=\\w+)?/,'assets/css/site.css?v='+c);f.writeFileSync('index.html',s)\""
+  },
+  "devDependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.24.0",
+    "@fontsource/gloock": "*",
+    "@fontsource/vt323": "*",
+    "@fontsource/inter": "*"
+  }
 }
