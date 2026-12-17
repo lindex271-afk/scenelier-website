@@ -68,6 +68,10 @@ let SCN_play=()=>{};
 }
 
 
+const glOK=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+const fallback=()=>{document.body.classList.add('nogl');const l=document.getElementById('loader');if(l)l.remove()};
+setTimeout(()=>{const l=document.getElementById('loader');if(l&&!document.body.classList.contains('gl-on'))fallback()},9000);
+if(!glOK)fallback();else try{
 const $=id=>document.getElementById(id);
 const canvas=$('gl'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
@@ -204,7 +208,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const camA={p:new THREE.Vector3(0,4.3,14.5),l:new THREE.Vector3(0,4.1,0)},camB={p:new THREE.Vector3(.6,1.9,4.6),l:new THREE.Vector3(-.15,1.25,-.6)};
 const tmpP=new THREE.Vector3(),tmpL=new THREE.Vector3();
 const clock=new THREE.Clock();
-$('loader').classList.add('gone');setTimeout(()=>$('loader').remove(),900);
+document.body.classList.add('gl-on');$('loader').classList.add('gone');setTimeout(()=>$('loader').remove(),900);
 const lightStart=performance.now();
 
 renderer.setAnimationLoop(()=>{
@@ -289,3 +293,5 @@ const vloop=()=>{requestAnimationFrame(vloop);if(!vis)return;const t=vclock.getE
  vr.render(vs,vcam)};
 vloop();
 }
+
+}catch(err){console.error(err);fallback()}
