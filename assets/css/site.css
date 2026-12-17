@@ -184,3 +184,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 .fallback .mq b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(44px,9vw,120px);line-height:1.05;color:#ffe9c9;text-shadow:0 0 24px rgba(255,170,90,.8)}
 .fallback .mq span{display:block;font-family:VT323,monospace;font-size:20px;color:#ffb46b}
 .fallback .curtain{height:40vh;max-width:900px;margin:40px auto 0;background:repeating-linear-gradient(90deg,#3a0605 0 18px,#8e1410 18px 36px);border-radius:4px 4px 0 0;opacity:.85}
+
+#ovation{height:220vh;position:relative;background:#0b0908}
+#ovation .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#ova{display:block;width:100%;height:100%;cursor:pointer}
+.ova-cap{position:absolute;left:0;right:0;top:clamp(80px,12vh,130px);text-align:center;pointer-events:none;padding:0 16px}
+.ova-cap h2{font-size:clamp(48px,8vw,112px);color:#fff4e6;text-shadow:0 0 18px rgba(255,220,170,.9),0 0 60px rgba(255,170,90,.6)}
+.ova-cap p{margin:10px auto 0;max-width:40ch;color:#efe0cc;font-size:17px;text-shadow:0 0 12px rgba(0,0,0,.8)}
+.ova-cap small{display:block;margin-top:10px;font-family:VT323,monospace;font-size:20px;color:var(--warm)}
+.nogl #ovation{height:auto}.nogl #ovation .pin{position:relative;height:auto;padding:60px 0}.nogl #ova{display:none}.nogl .ova-cap{position:static}.nogl .ova-cap small{display:none}

@@ -102,6 +102,13 @@ content:
               - { name: bio, label: Bio, type: text }
           - { name: motto, label: Motto, type: string }
           - { name: prompt, label: Computer prompt line, type: string }
+      - name: ovation
+        label: Curtain call (applause scene)
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: subtitle, label: Subtitle, type: text }
+          - { name: hint, label: Hint, type: string }
       - name: finale
         label: Finale · Contact
         type: object

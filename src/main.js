@@ -3,6 +3,8 @@ import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.j
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
+import {AfterimagePass} from 'three/examples/jsm/postprocessing/AfterimagePass.js';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ---------- content ---------- */
 const src=p=>String(p||'').replace(/^\/+/,'');
@@ -295,6 +297,77 @@ const vloop=()=>{requestAnimationFrame(vloop);if(!vis)return;const t=vclock.getE
  signM.material.opacity=reduce?1:(Math.sin(t*9)>-.95?1:.4);
  vr.render(vs,vcam)};
 vloop();
+}
+
+/* ===== CURTAIN CALL: standing ovation ===== */
+{
+const oc=document.getElementById('ova'),osec=document.getElementById('ovation');
+const orr=new THREE.WebGLRenderer({canvas:oc,antialias:true});
+orr.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));orr.toneMapping=THREE.ACESFilmicToneMapping;orr.toneMappingExposure=1.1;
+const os=new THREE.Scene();os.background=new THREE.Color(0x0b0908);os.fog=new THREE.Fog(0x0b0908,6,22);
+const pm=new THREE.PMREMGenerator(orr);os.environment=pm.fromScene(new RoomEnvironment(),.04).texture;os.environmentIntensity=.35;
+const ocam=new THREE.PerspectiveCamera(40,1,.1,60);
+os.add(new THREE.HemisphereLight(0xffe6cc,0x1a0d08,.35));
+const top=new THREE.SpotLight(0xfff0dd,120,30,.5,.7,1.2);top.position.set(0,10,4);top.target.position.set(0,1,0);os.add(top,top.target);
+const rim=new THREE.DirectionalLight(0xffb070,4);rim.position.set(-4,4,-8);os.add(rim);const rim2=new THREE.DirectionalLight(0xff5a3a,3.5);rim2.position.set(5,3,-7);os.add(rim2);
+const glowB=new THREE.Mesh(new THREE.PlaneGeometry(30,10),new THREE.MeshBasicMaterial({color:0x5a1a0c}));glowB.position.set(0,4,-9);os.add(glowB);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x080605,roughness:.95}));fl.rotation.x=-Math.PI/2;os.add(fl);
+// audience
+const suits=[0x1a1210,0x221814,0x2a1a17,0x16120f,0x2c201a,0x3a1512];
+const skins=[0x2a1d17,0x33241c,0x241a15];
+const hairs=[0x0c0908,0x140e0b];
+const cap=(r,l)=>new THREE.CapsuleGeometry(r,l,4,10);
+const G={torso:cap(.21,.55),leg:cap(.075,.62),arm:cap(.055,.42),head:new THREE.SphereGeometry(.14,16,12),hand:new THREE.SphereGeometry(.06,10,8),hair:new THREE.SphereGeometry(.15,16,8,0,Math.PI*2,0,Math.PI*.55)};
+const mats={};const mat=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:.1}));
+const people=[];const R=Math.random;
+const N=mobile?22:40;
+for(let k=0;k<N;k++){
+ const side=k%2?1:-1,row=Math.floor(k/8);
+ const x=side*(1.2+R()*(mobile?2.2:4.6)+row*.35),z=-row*1.5-R()*.8+1.2;
+ const g=new THREE.Group();const suit=suits[(R()*suits.length)|0],skin=skins[(R()*skins.length)|0];
+ const torso=new THREE.Mesh(G.torso,mat(suit));torso.position.y=1.1;torso.scale.set(1.3,1,.72);g.add(torso);
+ [-.1,.1].forEach(dx=>{const l=new THREE.Mesh(G.leg,mat(R()<.5?0x1c1714:suit));l.position.set(dx,.42,0);g.add(l)});
+ const head=new THREE.Mesh(G.head,mat(skin));head.position.y=1.62;g.add(head);
+ const hair=new THREE.Mesh(G.hair,mat(hairs[(R()*hairs.length)|0]));hair.position.y=1.65;hair.rotation.x=-.25;g.add(hair);
+ const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.29,1.36,0);const a=new THREE.Mesh(G.arm,mat(suit));a.position.y=-.27;p.add(a);const hnd=new THREE.Mesh(G.hand,mat(skin));hnd.position.y=-.55;p.add(hnd);g.add(p);return p});
+ const sc=.9+R()*.25;g.scale.setScalar(sc);g.position.set(x,0,z);g.rotation.y=-Math.atan2(x,7)*.6+(R()-.5)*.3;
+ g.userData={arms,ph:R()*6.3,sp:7+R()*4,lean:(R()-.5)*.08};os.add(g);people.push(g)}
+// golden rose
+const gold=new THREE.MeshStandardMaterial({color:0xd8ac4a,metalness:1,roughness:.22});
+const rose=new THREE.Group();
+for(let i=0;i<22;i++){const t=i/22,r=.05+t*.17;const pg=new THREE.SphereGeometry(r,20,10,0,Math.PI*1.1,0,Math.PI*.55);const p=new THREE.Mesh(pg,gold);
+ p.rotation.y=i*2.399;p.rotation.x=-.25-t*.9;p.position.y=-t*.06;p.scale.set(1,1.1-t*.3,1);const w=new THREE.Group();w.add(p);w.rotation.y=i*2.399;rose.add(w)}
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,1.4,8),gold);stem.position.y=-.75;rose.add(stem);
+[[.09,-.6,.5],[-.1,-.95,-.5]].forEach(([x,y,r])=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),gold);l.scale.set(1,.18,.45);l.position.set(x,y,0);l.rotation.z=r;rose.add(l)});
+rose.position.set(0,1.75,1.2);os.add(rose);
+// thrown roses (red)
+const redM=new THREE.MeshStandardMaterial({color:0xb3121a,roughness:.45});
+const mini=()=>{const g=new THREE.Group();for(let i=0;i<7;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.035+i*.008,10,6,0,Math.PI*1.1,0,Math.PI*.55),redM);p.rotation.set(-.3-i*.1,i*2.399,0);g.add(p)}
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.45,5),new THREE.MeshStandardMaterial({color:0x1f4a22}));st.position.y=-.22;g.add(st);return g};
+const flying=[];
+const throwRose=(tx)=>{if(flying.length>40){const o=flying.shift();os.remove(o.m)}const m=mini();const sx=(R()-.5)*3,sz=4.2;m.position.set(sx,.3,sz);os.add(m);
+ flying.push({m,v:new THREE.Vector3((tx*2.2-sx)*.55+(R()-.5)*.4,4.2+R()*1.2,-3.4-R()*1.2),w:new THREE.Vector3(R()*8,R()*8,R()*8),rest:false})};
+const ocomp=new EffectComposer(orr);ocomp.addPass(new RenderPass(os,ocam));
+const after=new AfterimagePass(.86);ocomp.addPass(after);
+ocomp.addPass(new UnrealBloomPass(new THREE.Vector2(1,1),.35,.4,.9));ocomp.addPass(new OutputPass());
+const osize=()=>{const w=oc.clientWidth,h=oc.clientHeight;orr.setSize(w,h,false);ocomp.setSize(w,h);ocam.aspect=w/h;ocam.fov=w/h<1?62:40;ocam.updateProjectionMatrix()};
+new ResizeObserver(osize).observe(oc);osize();
+let ovis=false;new IntersectionObserver(es=>{ovis=es[0].isIntersecting},{rootMargin:'100px'}).observe(oc);
+const om=new THREE.Vector2();oc.addEventListener('pointermove',e=>{const r=oc.getBoundingClientRect();om.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1)});
+oc.addEventListener('click',e=>{const r=oc.getBoundingClientRect();const tx=(e.clientX-r.left)/r.width*2-1;for(let i=0;i<3;i++)setTimeout(()=>throwRose(tx),i*90)});
+const oclock=new THREE.Clock();let ot=0;
+const oloop=()=>{requestAnimationFrame(oloop);if(!ovis)return;const dt=Math.min(oclock.getDelta(),.05);ot+=dt;
+ const rr=osec.getBoundingClientRect(),prog=Math.min(1,Math.max(0,-rr.top/Math.max(1,rr.height-innerHeight)));
+ ocam.position.set(om.x*.6,1.7+om.y*.2,8.6-prog*2.6);ocam.lookAt(0,1.45,0);
+ const energy=.6+prog*.9;
+ for(const p of people){const u=p.userData,c=Math.sin(ot*u.sp*energy+u.ph);const open=.06+.22*Math.pow(c*.5+.5,2);
+  u.arms[0].rotation.set(-1.05,-open*1.6,-.32);u.arms[1].rotation.set(-1.05,open*1.6,.32);p.position.y=Math.max(0,Math.sin(ot*2+u.ph))*.04*energy;p.rotation.z=u.lean}
+ rose.rotation.y=ot*.8;rose.position.y=1.75+Math.sin(ot*1.4)*.08;rose.rotation.z=Math.sin(ot*.9)*.12;
+ for(const f of flying){if(f.rest)continue;f.v.y-=9.8*dt*.55;f.m.position.addScaledVector(f.v,dt);f.m.rotation.x+=f.w.x*dt;f.m.rotation.y+=f.w.y*dt;if(f.m.position.y<.05){f.m.position.y=.05;f.rest=true;f.m.rotation.set(Math.PI/2,f.m.rotation.y,0)}}
+ if(!reduce&&R()<.012*energy)throwRose((R()-.5)*1.2);
+ after.uniforms.damp.value=reduce?0:.86;
+ ocomp.render()};
+oloop();
 }
 
 }catch(err){console.error(err);fallback()}
