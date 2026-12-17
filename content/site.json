@@ -207,7 +207,29 @@
   "ovation": {
     "title": "Bravo.",
     "subtitle": "You stayed for the curtain call. The house is on its feet.",
-    "hint": "Click anywhere to throw a rose."
+    "hint": "Click anywhere to throw a rose.",
+    "audience": [
+      {
+        "video": "videos/blouse.mp4",
+        "height": 1.0,
+        "tone": 0.3
+      },
+      {
+        "video": "videos/suit.mp4",
+        "height": 1.0,
+        "tone": 0.3
+      },
+      {
+        "video": "videos/tee.mp4",
+        "height": 0.95,
+        "tone": 0.35
+      },
+      {
+        "video": "videos/black.mp4",
+        "height": 1.0,
+        "tone": 0.3
+      }
+    ]
   },
   "finale": {
     "tag": "FINALE · CONTACT",

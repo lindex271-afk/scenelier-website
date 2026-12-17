@@ -1,6 +1,13 @@
 media:
-  input: images
-  output: images
+  - name: images
+    label: Images
+    input: images
+    output: images
+  - name: videos
+    label: Videos
+    input: videos
+    output: videos
+    extensions: [mp4]
 
 content:
   - name: site
@@ -34,7 +41,7 @@ content:
             type: object
             list: true
             fields:
-              - { name: image, label: Image, type: image }
+              - { name: image, label: Image, type: image, options: { media: images } }
               - { name: label, label: On-screen label, type: string }
       - name: act1
         label: Act I · Who we are
@@ -43,10 +50,10 @@ content:
           - { name: tag, label: Small label, type: string }
           - { name: title, label: Headline, type: string }
           - { name: intro, label: Intro, type: text }
-          - { name: heroImage, label: Hero image, type: image }
+          - { name: heroImage, label: Hero image, type: image, options: { media: images } }
           - { name: manifestoTitle, label: Second title, type: string }
           - { name: manifesto, label: Paragraphs, type: text, list: true }
-          - { name: manifestoImage, label: Second image, type: image }
+          - { name: manifestoImage, label: Second image, type: image, options: { media: images } }
       - name: act2
         label: Act II · What we do (diner menu)
         type: object
@@ -82,7 +89,7 @@ content:
             fields:
               - { name: name, label: Client or project, type: string }
               - { name: color, label: Tape colour (hex like #c8231c), type: string }
-              - { name: images, label: Images (first is the tape cover), type: image, list: true }
+              - { name: images, label: Images (first is the tape cover), type: image, list: true, options: { media: images } }
       - name: act4
         label: Act IV · Team
         type: object
@@ -98,7 +105,7 @@ content:
               - { name: name, label: Name, type: string }
               - { name: role, label: Role, type: string }
               - { name: tags, label: Skills line, type: string }
-              - { name: photo, label: Photo, type: image }
+              - { name: photo, label: Photo, type: image, options: { media: images } }
               - { name: bio, label: Bio, type: text }
           - { name: motto, label: Motto, type: string }
           - { name: prompt, label: Computer prompt line, type: string }
@@ -110,14 +117,13 @@ content:
           - { name: subtitle, label: Subtitle, type: text }
           - { name: hint, label: Hint, type: string }
           - name: audience
-            label: Clapping people (green-screen videos, MP4)
+            label: Clapping people (side-by-side MP4, left colour, right black/white matte)
             type: object
             list: true
             fields:
-              - { name: video, label: Video file, type: file }
-              - { name: keyColor, label: Background colour to remove (hex, default #00ff00), type: string }
-              - { name: similarity, label: Key strength (0.2 to 0.45, default 0.32), type: number }
-              - { name: height, label: Height in metres (default 1.75), type: number }
+              - { name: video, label: Video file, type: file, options: { media: videos } }
+              - { name: height, label: Size (default 1), type: number }
+              - { name: tone, label: Vintage tone 0 to 1 (default 0.35), type: number }
       - name: finale
         label: Finale · Contact
         type: object
@@ -129,7 +135,7 @@ content:
           - { name: stubTop, label: Stub top, type: string }
           - { name: stubText, label: Stub text, type: string }
           - { name: merci, label: Big word behind the ticket, type: string }
-          - { name: background, label: Background image, type: image }
+          - { name: background, label: Background image, type: image, options: { media: images } }
       - name: footer
         label: Footer
         type: object
