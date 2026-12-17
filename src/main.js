@@ -320,7 +320,8 @@ const cap=(r,l)=>new THREE.CapsuleGeometry(r,l,4,10);
 const G={torso:cap(.21,.55),leg:cap(.075,.62),arm:cap(.055,.42),head:new THREE.SphereGeometry(.14,16,12),hand:new THREE.SphereGeometry(.06,10,8),hair:new THREE.SphereGeometry(.15,16,8,0,Math.PI*2,0,Math.PI*.55)};
 const mats={};const mat=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:.1}));
 const people=[];const R=Math.random;
-const N=mobile?22:40;
+const VIDS=(D.ovation?.audience||[]).filter(a=>a&&a.video);
+const N=VIDS.length?0:(mobile?22:40);
 for(let k=0;k<N;k++){
  const side=k%2?1:-1,row=Math.floor(k/8);
  const x=side*(1.2+R()*(mobile?2.2:4.6)+row*.35),z=-row*1.5-R()*.8+1.2;
@@ -332,6 +333,29 @@ for(let k=0;k<N;k++){
  const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.29,1.36,0);const a=new THREE.Mesh(G.arm,mat(suit));a.position.y=-.27;p.add(a);const hnd=new THREE.Mesh(G.hand,mat(skin));hnd.position.y=-.55;p.add(hnd);g.add(p);return p});
  const sc=.9+R()*.25;g.scale.setScalar(sc);g.position.set(x,0,z);g.rotation.y=-Math.atan2(x,7)*.6+(R()-.5)*.3;
  g.userData={arms,ph:R()*6.3,sp:7+R()*4,lean:(R()-.5)*.08};os.add(g);people.push(g)}
+
+// real-people video billboards (chroma key)
+const hex3=h=>{const c=new THREE.Color(/^#[0-9a-f]{6}$/i.test(h||'')?h:'#00ff00');return new THREE.Vector3(c.r,c.g,c.b)};
+const boards=[];const vidEls=[];
+if(VIDS.length){
+ const slots=[];const n=mobile?8:12;
+ for(let i=0;i<n;i++){const side=i%2?1:-1,row=Math.floor(i/2)%3;slots.push([side*(1.5+row*1.1+R()*.8+(mobile?-.3:0)),-row*1.6+1.4-R()*.4])}
+ VIDS.forEach((a,vi)=>{const v=document.createElement('video');v.src=src(a.video);v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.crossOrigin='anonymous';vidEls.push(v);v.load()});
+ slots.forEach(([x,z],i)=>{const vi=i%VIDS.length,a=VIDS[vi],v=vidEls[vi];const tex=new THREE.VideoTexture(v);tex.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:tex},key:{value:hex3(a.keyColor)},sim:{value:a.similarity??.32},smo:{value:.08},t:{value:0},tone:{value:a.tone??.35}},
+   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`uniform sampler2D map;uniform vec3 key;uniform float sim,smo,t,tone;varying vec2 vUv;
+    vec2 cc(vec3 c){return vec2(dot(c,vec3(-.169,-.331,.5)),dot(c,vec3(.5,-.419,-.081)));}
+    float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    void main(){vec4 c=texture2D(map,vUv);float d=distance(cc(c.rgb),cc(key));float a=smoothstep(sim,sim+smo,d);
+     float sp=clamp((d-sim)/.25,0.,1.);float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,sp);
+     vec3 sep=vec3(l*1.07,l*.97,l*.82);c.rgb=mix(c.rgb,sep,tone);c.rgb+= (r(vUv*900.+t)-.5)*.06;
+     if(a<.02)discard;gl_FragColor=vec4(c.rgb,a);}`});
+  const h=(a.height||1.75)*(.92+R()*.16);const pl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);pl.scale.set(h*.5625,h,1);pl.position.set(x,h/2,z);
+  pl.userData={v,vi,a,h,mir:R()<.5&&a.mirror!==false};os.add(pl);boards.push(pl);
+  v.addEventListener('loadedmetadata',()=>{const ar=v.videoWidth/v.videoHeight||.5625;pl.scale.x=h*ar*(pl.userData.mir?-1:1)},{once:true})});
+}
+let vplaying=false;const vplay=on=>{if(on===vplaying)return;vplaying=on;vidEls.forEach((v,i)=>{if(on){if(!v._o){v._o=1;try{v.currentTime=(i*.7)%2}catch(e){}}v.play().catch(()=>{})}else v.pause()})};
 // golden rose
 const gold=new THREE.MeshStandardMaterial({color:0xd8ac4a,metalness:1,roughness:.22});
 const rose=new THREE.Group();
@@ -356,12 +380,13 @@ let ovis=false;new IntersectionObserver(es=>{ovis=es[0].isIntersecting},{rootMar
 const om=new THREE.Vector2();oc.addEventListener('pointermove',e=>{const r=oc.getBoundingClientRect();om.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1)});
 oc.addEventListener('click',e=>{const r=oc.getBoundingClientRect();const tx=(e.clientX-r.left)/r.width*2-1;for(let i=0;i<3;i++)setTimeout(()=>throwRose(tx),i*90)});
 const oclock=new THREE.Clock();let ot=0;
-const oloop=()=>{requestAnimationFrame(oloop);if(!ovis)return;const dt=Math.min(oclock.getDelta(),.05);ot+=dt;
+const oloop=()=>{requestAnimationFrame(oloop);vplay(ovis);if(!ovis)return;const dt=Math.min(oclock.getDelta(),.05);ot+=dt;
  const rr=osec.getBoundingClientRect(),prog=Math.min(1,Math.max(0,-rr.top/Math.max(1,rr.height-innerHeight)));
  ocam.position.set(om.x*.6,1.7+om.y*.2,8.6-prog*2.6);ocam.lookAt(0,1.45,0);
  const energy=.6+prog*.9;
  for(const p of people){const u=p.userData,c=Math.sin(ot*u.sp*energy+u.ph);const open=.06+.22*Math.pow(c*.5+.5,2);
   u.arms[0].rotation.set(-1.05,-open*1.6,-.32);u.arms[1].rotation.set(-1.05,open*1.6,.32);p.position.y=Math.max(0,Math.sin(ot*2+u.ph))*.04*energy;p.rotation.z=u.lean}
+ for(const b of boards){b.material.uniforms.t.value=ot;b.lookAt(ocam.position.x,b.position.y,ocam.position.z)}
  rose.rotation.y=ot*.8;rose.position.y=1.75+Math.sin(ot*1.4)*.08;rose.rotation.z=Math.sin(ot*.9)*.12;
  for(const f of flying){if(f.rest)continue;f.v.y-=9.8*dt*.55;f.m.position.addScaledVector(f.v,dt);f.m.rotation.x+=f.w.x*dt;f.m.rotation.y+=f.w.y*dt;if(f.m.position.y<.05){f.m.position.y=.05;f.rest=true;f.m.rotation.set(Math.PI/2,f.m.rotation.y,0)}}
  if(!reduce&&R()<.012*energy)throwRose((R()-.5)*1.2);

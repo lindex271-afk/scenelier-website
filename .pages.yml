@@ -109,6 +109,15 @@ content:
           - { name: title, label: Title, type: string }
           - { name: subtitle, label: Subtitle, type: text }
           - { name: hint, label: Hint, type: string }
+          - name: audience
+            label: Clapping people (green-screen videos, MP4)
+            type: object
+            list: true
+            fields:
+              - { name: video, label: Video file, type: file }
+              - { name: keyColor, label: Background colour to remove (hex, default #00ff00), type: string }
+              - { name: similarity, label: Key strength (0.2 to 0.45, default 0.32), type: number }
+              - { name: height, label: Height in metres (default 1.75), type: number }
       - name: finale
         label: Finale · Contact
         type: object
