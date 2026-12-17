@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCÉNELIER — We awaken spaces. We activate souls.</title>
+<meta name="claude:search" content="Company website for SCÉNELIER, an immersive performance and creative direction studio. A 3D theatre marquee lights up, red curtains open, a retro TV plays photos and the camera dives into its screen, then acts follow: a 70s film reel, a diner menu of services, a 3D VHS shelf of projects, retro computer team files and a tear-off ticket for contact.">
+<meta name="description" content="SCÉNELIER is a Shanghai creative studio for immersive performance, choreography and creative direction.">
+<meta property="og:title" content="SCÉNELIER">
+<meta property="og:image" content="images/haze.jpg">
+<link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<nav>
+ <a class="logo" href="#top">SCÉNELIER.</a>
+ <div class="links"><a href="#act1">Who we are</a><a href="#act2">What we do</a><a href="#act3">Work</a><a href="#act4">Team</a></div>
+ <a class="cta" href="#finale" data-k="nav.cta">Book a seat</a>
+</nav>
+
+<section id="stage" aria-label="Opening">
+ <div class="pin" id="top">
+  <canvas id="gl"></canvas>
+  <div class="loader" id="loader">WARMING UP THE BULBS…</div>
+  <div class="cap" id="cap"><h2 data-k="opening.tvCaption"></h2><p data-k="opening.tvHint"></p></div>
+  <div class="hint" id="hint"><b>▼ SCROLL</b><span data-k="opening.scrollHint"></span></div>
+ </div>
+</section>
+<div id="burn"></div>
+
+<section class="act" id="act1">
+ <div class="hero1 grain">
+  <div class="tc"><i></i><span id="tc">REEL 1 · 00:00:00:00</span></div>
+  <div>
+   <div class="reel-tag" data-k="act1.tag"></div>
+   <h1 data-k="act1.title"></h1>
+   <p data-k="act1.intro"></p>
+  </div>
+  <div class="frame"><img data-src="act1.heroImage" alt=""></div>
+ </div>
+ <div class="manifesto">
+  <div><h2 data-k="act1.manifestoTitle"></h2><div id="manifesto"></div></div>
+  <div class="frame"><img data-src="act1.manifestoImage" alt=""></div>
+ </div>
+</section>
+
+<section class="act" id="act2">
+ <div class="checker" aria-hidden="true"></div>
+ <div class="acthead">
+  <div class="reel-tag" data-k="act2.tag"></div>
+  <div class="neon" data-k="act2.sign"></div>
+  <p data-k="act2.intro"></p>
+ </div>
+ <div class="board"><div class="felt">
+  <div class="top"><span data-k="act2.boardLeft"></span><span data-k="act2.boardRight"></span></div>
+  <div class="menu" id="menu"></div>
+  <div class="special"><div class="stamp" data-k="act2.stamp"></div><p data-k="act2.special"></p></div>
+ </div></div>
+ <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+</section>
+
+<section class="act" id="act3">
+ <div class="acthead">
+  <div class="reel-tag" data-k="act3.tag"></div>
+  <h2 data-k="act3.title"></h2>
+  <p data-k="act3.intro"></p>
+ </div>
+ <div class="shelf"><canvas id="vhs" aria-label="Shelf of VHS tapes, one per project"></canvas><div class="tip">HOVER TO PULL · CLICK TO PLAY</div></div>
+ <div class="strip-wrap" style="padding-top:40px">
+  <div class="strip-head"><h2 data-k="act3.stripTitle"></h2><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+ </div>
+</section>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Case player">
+ <div>
+  <div class="crt" id="crt"><img id="pimg" alt=""><div class="osd tl">▶ PLAY</div><div class="osd tr" id="pctr">SP 0:00:00</div><div class="osd bl" id="ptitle"></div></div>
+  <div class="deck"><button id="prw" aria-label="Previous image">◀◀</button><button id="pff" aria-label="Next image">▶▶</button><button id="pej" aria-label="Eject and close">⏏ EJECT</button></div>
+ </div>
+</div>
+
+<section class="act" id="act4">
+ <div class="acthead">
+  <div class="reel-tag" data-k="act4.tag"></div>
+  <h2 data-k="act4.title"></h2>
+  <p data-k="act4.intro"></p>
+ </div>
+ <div class="desk" id="desk"></div>
+ <div class="motto"><h2 data-k="act4.motto"></h2><p data-k="act4.prompt"></p></div>
+</section>
+
+<section id="finale">
+ <div class="merci" id="merci" aria-hidden="true"><h2 data-k="finale.merci"></h2></div>
+ <div class="ticket">
+  <div class="main">
+   <div class="reel-tag" style="color:#a3241b" data-k="finale.tag"></div>
+   <h2 data-k="finale.title"></h2>
+   <div class="row">
+    <div><div class="k">EMAIL</div><div class="v" id="emails"></div></div>
+    <div><div class="k">BASED IN</div><div class="v" data-k="finale.location"></div></div>
+   </div>
+  </div>
+  <div class="stub" id="stub" role="button" tabindex="0" aria-label="Tear the ticket"><b data-k="finale.stubTop"></b><span data-k="finale.stubText"></span><small>№ 000001</small></div>
+ </div>
+</section>
+<footer><span data-k="footer.left"></span><span data-k="footer.right"></span></footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

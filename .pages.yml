@@ -1,0 +1,122 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: content/site.json
+    fields:
+      - name: meta
+        label: Page title and description (search engines)
+        type: object
+        fields:
+          - { name: title, label: Browser title, type: string }
+          - { name: description, label: Description, type: text }
+      - name: nav
+        label: Top menu
+        type: object
+        fields:
+          - { name: cta, label: Button text, type: string }
+      - name: opening
+        label: Opening (marquee and TV)
+        type: object
+        fields:
+          - { name: marqueeTop, label: Marquee top line, type: string }
+          - { name: marqueeTitle, label: Marquee title, type: string }
+          - { name: marqueeBottom, label: Marquee bottom line, type: string }
+          - { name: scrollHint, label: Scroll hint, type: string }
+          - { name: tvCaption, label: TV caption, type: string }
+          - { name: tvHint, label: TV hint, type: string }
+          - name: tvChannels
+            label: TV channels
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: label, label: On-screen label, type: string }
+      - name: act1
+        label: Act I · Who we are
+        type: object
+        fields:
+          - { name: tag, label: Small label, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: heroImage, label: Hero image, type: image }
+          - { name: manifestoTitle, label: Second title, type: string }
+          - { name: manifesto, label: Paragraphs, type: text, list: true }
+          - { name: manifestoImage, label: Second image, type: image }
+      - name: act2
+        label: Act II · What we do (diner menu)
+        type: object
+        fields:
+          - { name: tag, label: Small label, type: string }
+          - { name: sign, label: Neon sign, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: boardLeft, label: Board top left, type: string }
+          - { name: boardRight, label: Board top right, type: string }
+          - name: services
+            label: Services
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Service name, type: string }
+              - { name: items, label: Sub-items, type: string, list: true }
+          - { name: stamp, label: Stamp text, type: string }
+          - { name: special, label: Special line, type: text }
+          - { name: formats, label: Ticker formats, type: string, list: true }
+      - name: act3
+        label: Act III · Work (VHS shelf)
+        type: object
+        fields:
+          - { name: tag, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Intro, type: text }
+          - { name: shelfSign, label: Shelf neon sign, type: string }
+          - { name: stripTitle, label: Film strip title, type: string }
+          - name: cases
+            label: Cases (one tape each)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Client or project, type: string }
+              - { name: color, label: Tape colour (hex like #c8231c), type: string }
+              - { name: images, label: Images (first is the tape cover), type: image, list: true }
+      - name: act4
+        label: Act IV · Team
+        type: object
+        fields:
+          - { name: tag, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Intro, type: text }
+          - name: team
+            label: Team members
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Role, type: string }
+              - { name: tags, label: Skills line, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Bio, type: text }
+          - { name: motto, label: Motto, type: string }
+          - { name: prompt, label: Computer prompt line, type: string }
+      - name: finale
+        label: Finale · Contact
+        type: object
+        fields:
+          - { name: tag, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: emails, label: Emails, type: string, list: true }
+          - { name: location, label: Based in, type: string }
+          - { name: stubTop, label: Stub top, type: string }
+          - { name: stubText, label: Stub text, type: string }
+          - { name: merci, label: Big word behind the ticket, type: string }
+          - { name: background, label: Background image, type: image }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: left, label: Left, type: string }
+          - { name: right, label: Right, type: string }

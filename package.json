@@ -1,0 +1,6 @@
+{
+  "name": "scenelier-website",
+  "private": true,
+  "scripts": { "build": "esbuild src/main.js --bundle --format=esm --minify --target=es2022 --outfile=assets/js/main.js" },
+  "devDependencies": { "three": "0.170.0", "esbuild": "0.24.0", "@fontsource/gloock": "*", "@fontsource/vt323": "*", "@fontsource/inter": "*" }
+}

@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "SCÉNELIER — We awaken spaces. We activate souls.",
+    "description": "SCÉNELIER is a Shanghai creative studio for immersive performance, choreography and creative direction. We awaken spaces and activate the souls within them."
+  },
+  "nav": { "cta": "Book a seat" },
+  "opening": {
+    "marqueeTop": "★  NOW SHOWING  ★",
+    "marqueeTitle": "SCÉNELIER.",
+    "marqueeBottom": "WE AWAKEN SPACES  ·  WE ACTIVATE SOULS",
+    "scrollHint": "to raise the curtain",
+    "tvCaption": "Tonight on stage",
+    "tvHint": "Click the TV to change the channel.",
+    "tvChannels": [
+      { "image": "images/red.jpg", "label": "WE AWAKEN SPACES" },
+      { "image": "images/tf1.jpg", "label": "TOM FORD" },
+      { "image": "images/bv2.jpg", "label": "BOTTEGA VENETA" },
+      { "image": "images/hkri1.jpg", "label": "HKRI TAIKOO HUI" },
+      { "image": "images/ln1.jpg", "label": "LI-NING" },
+      { "image": "images/door.jpg", "label": "THINK. MOVE. CREATE." }
+    ]
+  },
+  "act1": {
+    "tag": "ACT I · WHO WE ARE",
+    "title": "We awaken spaces. We activate souls.",
+    "intro": "We believe a space is never just a space. It holds energy. It carries stories. It waits to be awakened.",
+    "heroImage": "images/haze.jpg",
+    "manifestoTitle": "Not seen. Felt.",
+    "manifesto": [
+      "At SCÉNELIER, we transform spaces into living experiences, where movement meets architecture, where art meets imagination, where brands meet people in unexpected ways.",
+      "From immersive performance to contemporary choreography, from creative direction to the full orchestration of an experience, we bring artistic expression into the heart of culture, commerce and communication."
+    ],
+    "manifestoImage": "images/dancers.jpg"
+  },
+  "act2": {
+    "tag": "ACT II · WHAT WE DO",
+    "sign": "SCÉNELIER Diner",
+    "intro": "Six things on the menu. Order one, or the whole table.",
+    "boardLeft": "TODAY'S MENU",
+    "boardRight": "SERVED ANYWHERE · ANY SPACE",
+    "services": [
+      { "name": "Creative Strategy", "items": ["Creative Direction", "Concept Development", "Experience Strategy", "Cultural Consulting"] },
+      { "name": "Artistic Direction", "items": ["Artistic Direction", "Show Direction", "Choreography", "Performance Development"] },
+      { "name": "Talent & Creative Curation", "items": ["Creative Direction", "Concept Development", "Experience Strategy", "Cultural Consulting"] },
+      { "name": "Immersive & Spatial Experience", "items": ["Immersive Design", "Site-specific Performance", "Spatial Storytelling", "Audience Journey"] },
+      { "name": "Communication & Cultural Activation", "items": ["Communication Design", "Campaign Integration", "Brand Storytelling", "Cultural Activation"] },
+      { "name": "Production & Experience Consulting", "items": ["Creative Production", "Production Consultation", "Technical Coordination", "Creative Supervision"] }
+    ],
+    "stamp": "CHEF'S SPECIAL",
+    "special": "We don't work in formats. We work in possibilities.",
+    "formats": ["Brand launches", "Fashion shows", "Immersive performances", "Store openings", "Art installations", "Cultural events", "Private experiences", "Hotel experiences", "Retail activations", "Campaign content", "Film & movement", "Artist collaborations", "Exhibition experiences", "Site-specific works"]
+  },
+  "act3": {
+    "tag": "ACT III · WORK",
+    "title": "The rental shelf",
+    "intro": "Every project is a tape. Pick one up and press play.",
+    "shelfSign": "NEW RELEASES",
+    "stripTitle": "Now showing",
+    "cases": [
+      { "name": "Tom Ford", "color": "#c8231c", "images": ["images/tf1.jpg", "images/tf2.jpg"] },
+      { "name": "Bottega Veneta", "color": "#1d1d1d", "images": ["images/bv1.jpg", "images/bv2.jpg"] },
+      { "name": "HKRI Taikoo Hui", "color": "#e3d4b6", "images": ["images/hkri1.jpg", "images/hkri2.jpg"] },
+      { "name": "Li-Ning", "color": "#ff7a1a", "images": ["images/ln1.jpg", "images/ln2.jpg"] }
+    ]
+  },
+  "act4": {
+    "tag": "ACT IV · THE TEAM",
+    "title": "Three minds. One creative force.",
+    "intro": "Personnel files loading. Hover a photo to develop it.",
+    "team": [
+      { "name": "Hao Cheng", "role": "The artistic body", "tags": "Performance · Movement · Direction · Talent", "photo": "images/haocheng.jpg",
+        "bio": "With a foundation in contemporary dance and nearly a decade with Sleep No More Shanghai, where he served as Rehearsal Director, Hao Cheng oversees artistic direction, performance creation, choreography and talent curation. He places the human body at the core of the experience, transforming space into a living stage." },
+      { "name": "Samuel", "role": "The strategic mind", "tags": "Strategy · Brand · Culture · Communication", "photo": "images/samuel.jpg",
+        "bio": "Over a decade across luxury, fashion, entertainment and communication, including Head of Communication, Greater China at Bottega Veneta. Samuel leads business strategy, brand consulting, creative ideation, marketing and communication, translating brand ambitions into experiences people remember." },
+      { "name": "Dex", "role": "The creative vision", "tags": "Visual · Design · Multimedia · Collaboration", "photo": "images/dex.jpg",
+        "bio": "A multidisciplinary creative moving between visual design, graphic language, multimedia and emerging forms of expression. Dex leads creative development, graphic design, multimedia exploration and cross-disciplinary collaborations, giving every experience its own visual language." }
+    ],
+    "motto": "Think. Move. Create.",
+    "prompt": "C:\\SCENELIER> RUN SHOW.EXE_"
+  },
+  "finale": {
+    "tag": "FINALE · CONTACT",
+    "title": "One seat, front row.",
+    "emails": ["samuel_lien@hotmail.com", "wonzai21@gmail.com"],
+    "location": "Shanghai",
+    "stubTop": "ADMIT ONE",
+    "stubText": "Tear here",
+    "merci": "Merci",
+    "background": "images/haze.jpg"
+  },
+  "footer": { "left": "SCÉNELIER. © 2026", "right": "We awaken spaces. We activate souls." }
+}
